@@ -29,7 +29,7 @@ The list of ``Topic`` has the topics of turtlesim. If they are missing, press th
 turtlesim moves the turtle with the ``geometry_msgs/msg/Twist`` messages of ``/turtle1/cmd_vel``.
 
 * In ``Topic``, choose ``/turtle1/cmd_vel``.
-* In ``Type``, type ``geometry_msgs/msg/Twist``. The type is not filled from the topic (see :ref:`Known issues`).
+* ``Type`` is filled with the type of the topic: ``geometry_msgs/msg/Twist``.
 * In ``Freq.``, type ``10``.
 * Click ``+``.
 
