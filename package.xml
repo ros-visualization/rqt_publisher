@@ -7,7 +7,7 @@
 
   <license>BSD</license>
 
-  <url type="website">http://wiki.ros.org/rqt_publisher</url>
+  <url type="website">https://docs.ros.org/en/rolling/p/rqt_publisher/</url>
   <url type="repository">https://github.com/ros-visualization/rqt_publisher</url>
   <url type="bugtracker">https://github.com/ros-visualization/rqt_publisher/issues</url>
 
@@ -33,6 +33,7 @@
 
   <export>
     <rqt_gui plugin="${prefix}/plugin.xml"/>
+    <rosdoc2>rosdoc2.yaml</rosdoc2>
     <build_type>ament_python</build_type>
   </export>
 </package>
