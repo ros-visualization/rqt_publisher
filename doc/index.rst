@@ -54,6 +54,7 @@ Right click a publisher for more actions:
 
 * ``Publish Selected Once``: publishes one message now, even when the check box is unchecked.
 * ``Remove Selected``: removes the publisher.
+* ``Expand Selected`` and ``Collapse Selected``: open or close all the fields of the publisher.
 
 A new publisher is not publishing: check its box to start.
 The publishers use the reliable and volatile QoS, with a depth of 10.
@@ -93,8 +94,6 @@ They are restored the next time, unchecked: check them to start publishing again
 * Choosing a topic in the list doesn't fill its type in ``Type``: type it, or choose it in the list.
 * Text that is a Python name is not published as a string: ``map`` becomes ``<class 'map'>``. Put strings between quotes.
 * A relative topic name, in a namespace, misses a ``/``: ``cmd`` in the namespace ``/robot1`` becomes ``/robot1cmd``. Use absolute names.
-* ``Expand Selected``, in the menu of a publisher, only opens one level, and prints ``AttributeError: 'QModelIndex' object has no attribute 'child'``.
-  Open the fields with the arrows.
 * A list on an array of numbers fails with ``# error: array() takes at least 1 argument (0 given)``: use ``array('d', [...])``.
 * ``bool`` fields are shown as ``boolean``, and don't get the check box that the code meant for them: type ``True`` or ``False``.
 * After a restart, the expressions set on message fields, like ``now()`` on ``stamp``, are still used but not shown.
