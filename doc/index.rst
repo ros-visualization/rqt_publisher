@@ -69,10 +69,10 @@ Each field has a Python expression, computed for each message that is published:
 * ``now()``: the current time, as a ``builtin_interfaces/msg/Time``, for a ``stamp`` field;
 * strings: ``'map'``, ``'count %d' % i``;
 * booleans: ``True``, ``False``;
-* arrays of numbers, with the ``array`` module: ``array('d', [1.0, 2.0, 3.0])`` for ``float64``. A list, like ``[1.0, 2.0, 3.0]``, fails (see :ref:`Known issues`).
+* arrays: a list, like ``[1.0, 2.0, 3.0]`` or ``['a', 'b']``. It is converted to the type of the array field.
 
-Put strings between quotes: text without quotes is computed too, and only used as a string if it is not valid Python.
-``hello world`` is published as ``hello world``, but ``map`` as ``<class 'map'>``, the Python function, and ``pi`` as ``3.141592653589793``.
+A string field takes the value of its expression when it is a string, like ``'count %d' % i``.
+Otherwise it takes the text as it is: ``map``, ``pi`` and ``hello world`` are published as they are.
 
 An expression that can't be computed, or has the wrong type, is not used: the field shows it with a comment,
 like ``abc # error evaluating as "float"``, and keeps its previous value.
@@ -91,10 +91,8 @@ They are restored the next time, unchecked: check them to start publishing again
 ---------------
 
 * Choosing a topic in the list doesn't fill its type in ``Type``: type it, or choose it in the list.
-* Text that is a Python name is not published as a string: ``map`` becomes ``<class 'map'>``. Put strings between quotes.
 * A relative topic name, in a namespace, misses a ``/``: ``cmd`` in the namespace ``/robot1`` becomes ``/robot1cmd``. Use absolute names.
 * ``Expand Selected``, in the menu of a publisher, only opens one level, and prints ``AttributeError: 'QModelIndex' object has no attribute 'child'``.
   Open the fields with the arrows.
-* A list on an array of numbers fails with ``# error: array() takes at least 1 argument (0 given)``: use ``array('d', [...])``.
 * ``bool`` fields are shown as ``boolean``, and don't get the check box that the code meant for them: type ``True`` or ``False``.
 * After a restart, the expressions set on message fields, like ``now()`` on ``stamp``, are still used but not shown.

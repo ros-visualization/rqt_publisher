@@ -343,7 +343,13 @@ class Publisher(Plugin):
     def _get_time(self):
         return self._node.get_clock().now().to_msg()
 
-    def _evaluate_expression(self, expression, slot_type):
+    def _evaluate_expression(self, expression, slot_type, current_value=None):
+        """
+        Evaluate an expression for a field.
+
+        :param current_value: the current value of the field, to convert a list
+            to its array type, array.array or numpy.ndarray
+        """
         successful_eval = True
         try:
             # try to evaluate expression
@@ -356,13 +362,24 @@ class Publisher(Plugin):
                      f' with an exception "{e}"')
             successful_eval = False
         if slot_type is str:
-            if successful_eval:
-                value = str(value)
-            else:
-                # for string slots just convert the expression to str, if it did not
-                # evaluate successfully
+            # A string field only uses a value that is a string, like 'map' or 'count %d' % i.
+            # Otherwise it is the text itself: map or pi are not the Python function or number
+            if not (successful_eval and isinstance(value, str)):
                 value = str(expression)
             successful_eval = True
+
+        elif (successful_eval and isinstance(value, (list, tuple)) and
+                current_value is not None and type(current_value) is slot_type):
+            # a list for an array field: convert it to the type of the field
+            try:
+                if slot_type is array.array:
+                    value = array.array(current_value.typecode, value)
+                elif slot_type is _numpy_ndarray:
+                    value = numpy.array(value, dtype=current_value.dtype)
+            except Exception as e:
+                qWarning(f'Publisher._evaluate_expression(): can not convert "{expression}"'
+                         f' to the array of the field: {e}')
+                successful_eval = False
 
         elif successful_eval:
             type_set = {slot_type, type(value)}
@@ -390,9 +407,11 @@ class Publisher(Plugin):
             else:
                 message_type = type(message)
             self._eval_locals['i'] = counter
-            success, value = self._evaluate_expression(expressions[topic_name], message_type)
+            success, value = self._evaluate_expression(
+                expressions[topic_name], message_type, message)
             if not success:
-                value = message_type()
+                # keep the previous value
+                value = message
             return value
 
         # if no expression exists for this topic_name, continue with it's child slots
