@@ -68,7 +68,7 @@ Each field has a Python expression, computed for each message that is published:
 * the functions and constants of the ``math``, ``random`` and ``time`` modules: ``sin(i / 10.0)``, ``pi / 2``, ``random()``, ``time()``;
 * ``now()``: the current time, as a ``builtin_interfaces/msg/Time``, for a ``stamp`` field;
 * strings: ``'map'``, ``'count %d' % i``;
-* booleans: ``True``, ``False``;
+* booleans: ``True``, ``False``. A ``bool`` field also has a check box;
 * arrays of numbers, with the ``array`` module: ``array('d', [1.0, 2.0, 3.0])`` for ``float64``. A list, like ``[1.0, 2.0, 3.0]``, fails (see :ref:`Known issues`).
 
 Put strings between quotes: text without quotes is computed too, and only used as a string if it is not valid Python.
@@ -96,5 +96,3 @@ They are restored the next time, unchecked: check them to start publishing again
 * ``Expand Selected``, in the menu of a publisher, only opens one level, and prints ``AttributeError: 'QModelIndex' object has no attribute 'child'``.
   Open the fields with the arrows.
 * A list on an array of numbers fails with ``# error: array() takes at least 1 argument (0 given)``: use ``array('d', [...])``.
-* ``bool`` fields are shown as ``boolean``, and don't get the check box that the code meant for them: type ``True`` or ``False``.
-* After a restart, the expressions set on message fields, like ``now()`` on ``stamp``, are still used but not shown.
