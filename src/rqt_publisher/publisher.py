@@ -138,8 +138,9 @@ class Publisher(Plugin):
 
         # Topic name provided was relative, remap to node namespace (if it was set)
         if not publisher_info['topic_name'].startswith('/'):
+            # The namespace has no trailing '/', except the root namespace '/'
             publisher_info['topic_name'] = \
-                self._node.get_namespace() + publisher_info['topic_name']
+                self._node.get_namespace().rstrip('/') + '/' + publisher_info['topic_name']
 
         # create publisher and timer
         publisher_info['publisher'] = self._node.create_publisher(

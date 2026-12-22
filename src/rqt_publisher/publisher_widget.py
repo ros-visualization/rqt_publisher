@@ -137,7 +137,7 @@ class PublisherWidget(QWidget):
         self.topic_combo_box.setEnabled(True)
 
     @Slot(str)
-    def on_topic_combo_box_currentIndexChanged(self, topic_name):
+    def on_topic_combo_box_currentTextChanged(self, topic_name):
         # More than one topic type is possible per topic, this recommends the first one
         if topic_name in self._topic_dict and len(self._topic_dict[topic_name]) > 0:
             self.type_combo_box.setEditText(self._topic_dict[topic_name][0])

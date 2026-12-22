@@ -36,8 +36,9 @@ Follow :doc:`tutorials` to drive a turtlesim turtle step by step.
 The top row of the window adds a publisher:
 
 * ``Topic``: the name of the topic. The list has the topics that exist; a new name can be typed too.
-  A name without a leading ``/`` is relative to the namespace of ``rqt_publisher`` (but see :ref:`Known issues`).
-* ``Type``: the message type, like ``geometry_msgs/msg/Twist``. The list has all the message types that are installed.
+  A name without a leading ``/`` is relative to the namespace of ``rqt_publisher``: ``cmd`` in the namespace ``/robot1`` is ``/robot1/cmd``.
+* ``Type``: the message type, like ``geometry_msgs/msg/Twist``. Choosing a topic in the list fills its type.
+  The list has all the message types that are installed.
   Type a part of the name to filter the list.
 * ``Freq.``: the rate, in Hz. 0 publishes only on request.
 * The refresh button, on the left, reads the topics and the types again: press it when a topic that started later is missing.
@@ -90,9 +91,7 @@ They are restored the next time, unchecked: check them to start publishing again
 5. Known issues
 ---------------
 
-* Choosing a topic in the list doesn't fill its type in ``Type``: type it, or choose it in the list.
 * Text that is a Python name is not published as a string: ``map`` becomes ``<class 'map'>``. Put strings between quotes.
-* A relative topic name, in a namespace, misses a ``/``: ``cmd`` in the namespace ``/robot1`` becomes ``/robot1cmd``. Use absolute names.
 * ``Expand Selected``, in the menu of a publisher, only opens one level, and prints ``AttributeError: 'QModelIndex' object has no attribute 'child'``.
   Open the fields with the arrows.
 * A list on an array of numbers fails with ``# error: array() takes at least 1 argument (0 given)``: use ``array('d', [...])``.
