@@ -133,58 +133,41 @@ class PublisherTreeModel(MessageTreeModel):
             expressions = {}
         row, is_leaf_node = super()._recursive_create_items(
             parent, slot, slot_name, slot_type_name, slot_path, expressions=expressions, **kwargs)
-        if is_leaf_node:
+        # A message field, like a stamp, can have an expression too, like now()
+        if is_leaf_node or slot_path in expressions:
             expression_text = expressions.get(slot_path, repr(slot))
             row[self._column_index['expression']].setText(expression_text)
         return row
 
-    def flags(self, index):
-        flags = super().flags(index)
-        if (
-            index.column() == self._column_index['expression'] and
-            index.model().data(
-                index.model().index(
-                    index.row(),
-                    self._column_index['type'],
-                    index.parent()),
-                Qt.ItemDataRole.DisplayRole) == 'bool'
-        ):
-            flags |= Qt.ItemFlag.ItemIsUserCheckable
-        return flags
-
-    def data(self, index, role):
-        if (
-            index.column() == self._column_index['expression'] and
-            index.model().data(
-                index.model().index(
-                    index.row(),
-                    self._column_index['type'],
-                    index.parent()),
-                Qt.ItemDataRole.DisplayRole) == 'bool'
-        ):
-            if role == Qt.ItemDataRole.CheckStateRole:
-                value = \
-                    index.model().data(
-                        index.model().index(
-                            index.row(), index.column(), index.parent()),
-                        Qt.ItemDataRole.DisplayRole)
-
-                if value == 'True':
-                    return Qt.CheckState.Checked
-                if value == 'False':
-                    return Qt.CheckState.Unchecked
-                return Qt.CheckState.PartiallyChecked
-        return super().data(index, role)
-
-    def setData(self, index, value, role):
-        if (
+    def _is_bool_expression(self, index):
+        """Tell if the index is the expression of a bool field, which has a check box."""
+        # The type is the IDL name, boolean, or bool
+        return (
             index.column() == self._column_index['expression'] and
             index.model().data(
                 index.model().index(
                     index.row(), self._column_index['type'], index.parent()),
-                Qt.ItemDataRole.DisplayRole) == 'bool'
-        ):
-            if role == Qt.ItemDataRole.CheckStateRole:
-                value = str(value == Qt.CheckState.Checked)
-                return QStandardItemModel.setData(self, index, value, Qt.ItemDataRole.EditRole)
+                Qt.ItemDataRole.DisplayRole) in ('bool', 'boolean'))
+
+    def flags(self, index):
+        flags = super().flags(index)
+        if self._is_bool_expression(index):
+            flags |= Qt.ItemFlag.ItemIsUserCheckable
+        return flags
+
+    def data(self, index, role):
+        if self._is_bool_expression(index) and role == Qt.ItemDataRole.CheckStateRole:
+            value = super().data(index, Qt.ItemDataRole.DisplayRole)
+            if value == 'True':
+                return Qt.CheckState.Checked
+            if value == 'False':
+                return Qt.CheckState.Unchecked
+            return Qt.CheckState.PartiallyChecked
+        return super().data(index, role)
+
+    def setData(self, index, value, role):
+        if self._is_bool_expression(index) and role == Qt.ItemDataRole.CheckStateRole:
+            # The check state may come as an int
+            value = str(Qt.CheckState(value) == Qt.CheckState.Checked)
+            return QStandardItemModel.setData(self, index, value, Qt.ItemDataRole.EditRole)
         return QStandardItemModel.setData(self, index, value, role)
